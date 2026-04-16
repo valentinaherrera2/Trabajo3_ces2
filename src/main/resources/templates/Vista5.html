@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Punto 5 - Resultado Final</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-custom {
+            max-width: 600px;
+            margin: 50px auto;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .total-badge {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container">
+        <div class="card card-custom shadow">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h2 class="mb-0" th:text="${titulo}">Punto 5 - Interface Function</h2>
+            </div>
+            
+            <div class="card-body text-center p-5">
+                <h5 class="text-muted mb-3">Producto procesado:</h5>
+                <h3 class="fw-bold" th:text="${producto.nombre}">Nombre del Producto</h3>
+                <p class="badge bg-info text-dark" th:text="${producto.marca}">Marca</p>
+                
+                <hr class="my-4">
+                
+                <p class="lead">El total de calificaciones calculado por el objeto es:</p>
+                <div class="total-badge" th:text="${resultado}">0</div>
+                
+                <div class="mt-4 p-3 bg-light border rounded text-start">
+                    <small class="text-secondary">
+                        <strong>Explicación técnica:</strong> 
+                        Este valor se obtuvo llamando al método <code>verTotalCalificaciones</code> 
+                        dentro de la clase <code>ProductoMaquillaje</code>, el cual recibió como 
+                        parámetro la función definida en el Punto 4[cite: 23, 26].
+                    </small>
+                </div>
+            </div>
+
+            <div class="card-footer bg-white text-center py-3">
+                <div class="btn-group" role="group">
+                    <a th:href="@{/Vista4}" class="btn btn-outline-secondary">Atrás (Punto 4)</a>
+                    <a th:href="@{/Vista1}" class="btn btn-primary">Volver al Inicio</a>
+                </div>
+            </div>
+        </div>
+        
+        <p class="text-center text-muted small mt-3">
+            Trabajo Final CES2 - Punto 5 completado ✓ [cite: 27]
+        </p>
+    </div>
+
+</body>
+</html>
